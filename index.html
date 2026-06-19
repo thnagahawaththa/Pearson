@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ----- RESET & BASE ----- */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; line-height:1.6; color:#333; background-color:#f8f9fa; }
+        a { text-decoration:none; color:inherit; }
+        ul { list-style:none; }
+        .container { max-width:1100px; margin:0 auto; padding:0 20px; }
+        .btn { display:inline-block; background:#2a7de1; color:#fff; padding:12px 30px; border-radius:30px; font-weight:600; transition:background 0.3s ease,transform 0.2s ease; border:none; cursor:pointer; }
+        .btn:hover { background:#1a5bbf; transform:translateY(-2px); }
+        .btn-outline { background:transparent; border:2px solid #2a7de1; color:#2a7de1; }
+        .btn-outline:hover { background:#2a7de1; color:#fff; }
+        header { background:#fff; box-shadow:0 2px 10px rgba(0,0,0,0.05); padding:18px 0; position:sticky; top:0; z-index:100; }
+        .navbar { display:flex; justify-content:space-between; align-items:center; }
+        .logo { font-size:1.7rem; font-weight:700; color:#2a7de1; }
+        .logo span { color:#333; }
+        .nav-links { display:flex; gap:30px; font-weight:500; }
+        .nav-links a { transition:color 0.3s ease; }
+        .nav-links a:hover { color:#2a7de1; }
+        .hamburger { display:none; font-size:1.5rem; cursor:pointer; color:#333; }
+        .hero { background:linear-gradient(135deg,#e8f0fe 0%,#d4e4f7 100%); padding:80px 0 100px; text-align:center; border-bottom:1px solid #e0e0e0; }
+        .hero h1 { font-size:3rem; margin-bottom:16px; color:#1a2b4a; }
+        .hero h1 span { color:#2a7de1; }
+        .hero p { font-size:1.2rem; max-width:600px; margin:0 auto 30px; color:#555; }
+        .hero-buttons { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+        .image-banner { padding:40px 0; background:#fff; text-align:center; min-height:200px; display:flex; align-items:center; justify-content:center; }
+        .banner-img { max-width:100%; height:auto; border-radius:20px; box-shadow:0 8px 30px rgba(0,0,0,0.10); max-height:500px; object-fit:cover; display:none; }
+        .features { padding:70px 0; background:#fff; }
+        .features h2 { text-align:center; font-size:2.2rem; margin-bottom:40px; color:#1a2b4a; }
+        .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:30px; }
+        .feature-card { background:#f8f9fa; padding:30px 20px; border-radius:16px; text-align:center; transition:transform 0.3s ease,box-shadow 0.3s ease; border:1px solid #eaeaea; }
+        .feature-card:hover { transform:translateY(-6px); box-shadow:0 12px 30px rgba(0,0,0,0.06); }
+        .feature-card i { font-size:2.8rem; color:#2a7de1; margin-bottom:16px; }
+        .feature-card h3 { font-size:1.3rem; margin-bottom:10px; }
+        .feature-card p { color:#666; font-size:0.95rem; }
+        .about { padding:70px 0; background:#f1f5fa; }
+        .about-wrapper { display:flex; align-items:center; gap:50px; flex-wrap:wrap; }
+        .about-text { flex:1; min-width:280px; }
+        .about-text h2 { font-size:2.2rem; margin-bottom:16px; color:#1a2b4a; }
+        .about-text p { color:#555; margin-bottom:20px; }
+        .about-image { flex:1; min-width:240px; height:260px; border-radius:20px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#d4e4f7; }
+        .about-image img { width:100%; height:100%; object-fit:cover; display:block; }
+        .about-image .fallback { display:none; align-items:center; justify-content:center; width:100%; height:100%; background:#eef2f7; border-radius:20px; color:#666; font-size:1.2rem; }
+        footer { background:#1a2b4a; color:#ccc; padding:40px 0 30px; text-align:center; }
+        footer .socials { display:flex; justify-content:center; gap:20px; margin-bottom:18px; }
+        footer .socials a { color:#ccc; font-size:1.4rem; transition:color 0.3s ease; }
+        footer .socials a:hover { color:#fff; }
+        footer p { font-size:0.9rem; }
+        footer p span { color:#2a7de1; }
+        @media (max-width:768px) {
+            .nav-links { display:none; flex-direction:column; background:#fff; position:absolute; top:70px; left:0; right:0; padding:20px 30px; box-shadow:0 8px 20px rgba(0,0,0,0.08); gap:16px; text-align:center; border-top:1px solid #eee; }
+            .nav-links.active { display:flex; }
+            .hamburger { display:block; }
+            .hero h1 { font-size:2.2rem; }
+            .hero p { font-size:1rem; }
+            .about-wrapper { flex-direction:column; text-align:center; }
+            .about-image { height:200px; width:100%; }
+            .banner-img { max-height:300px; }
+        }
+        @media (max-width:480px) {
+            .hero { padding:60px 0 70px; }
+            .hero h1 { font-size:1.8rem; }
+            .btn { padding:10px 22px; font-size:0.9rem; }
+            .banner-img { max-height:200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">Simple<span>Site</span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Welcome to <span>SimpleSite</span></h1>
+            <p>Build beautiful, responsive websites with just HTML, CSS, and JavaScript. Clean, modern, and ready to use.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn">Get Started</a>
+                <a href="#" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- REMOTE BANNER IMAGE (preloaded with JS) -->
+    <section class="image-banner">
+        <div class="container">
+            <img id="banner-image" class="banner-img" alt="Scenic sea waves" />
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Why choose us?</h2>
+            <div class="features-grid">
+                <div class="feature-card"><i class="fas fa-code"></i><h3>Clean Code</h3><p>Well-organized, semantic HTML and CSS.</p></div>
+                <div class="feature-card"><i class="fas fa-mobile-alt"></i><h3>Responsive</h3><p>Looks great on every device.</p></div>
+                <div class="feature-card"><i class="fas fa-bolt"></i><h3>Lightning Fast</h3><p>Pure lightweight code.</p></div>
+                <div class="feature-card"><i class="fas fa-palette"></i><h3>Customizable</h3><p>Easily change colors and layout.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT with local image (with error fallback) -->
+    <section class="about" id="about">
+        <div class="container about-wrapper">
+            <div class="about-text">
+                <h2>About This Site</h2>
+                <p>This is a simple, modern website template built with vanilla HTML, CSS, and JavaScript.</p>
+                <p>All the code is clean, well-commented, and fully responsive.</p>
+                <a href="#" class="btn">View on GitHub</a>
+            </div>
+            <div class="about-image">
+                <!-- Local image: must be in the SAME folder as index.html -->
+                <img 
+                    id="local-img"
+                    src="https://sltcomlk-my.sharepoint.com/:i:/g/personal/019555_intranet_slt_com_lk/IQBhzkDhH8ynR5LBZFbwrcJWAfQorQdE2Oie77MhUWo8mfY?e=s1D3RC" 
+                    alt="About image" 
+                    onerror="handleImageError()"
+                />
+                <!-- Fallback shown if image fails -->
+                <div id="fallback" class="fallback">
+                    ⚠️ Image not found (please place image1.png in this folder)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="padding:60px 0; background:#fff; text-align:center;">
+        <div class="container">
+            <h2 style="font-size:2rem; color:#1a2b4a; margin-bottom:12px;">Get in Touch</h2>
+            <p style="color:#555; max-width:500px; margin:0 auto 30px;">Have a question? Drop us a line.</p>
+            <a href="mailto:hello@simplesite.com" class="btn" style="background:#1a2b4a;">
+                <i class="fas fa-envelope" style="margin-right:8px;"></i> Email Us
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2026 <span>SimpleSite</span>. Built with ❤️ by you.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Hamburger toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ---- Preload remote banner image (Method 2) ----
+        (function preloadBannerImage() {
+            const imgUrl = "https://imgs.search.brave.com/MxiX16SkDjFpB5hvFxRqu2GJWXJ_EyAbsw-jAQ4ryaM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9zZWEt/d2F2ZXMtNjk1OTk3/MS5qcGc";
+            const bannerImg = document.getElementById('banner-image');
+            if (!bannerImg) return;
+            const preload = new Image();
+            preload.onload = function() {
+                bannerImg.src = imgUrl;
+                bannerImg.style.display = 'block';
+                // fade-in
+                bannerImg.style.opacity = 0;
+                let opacity = 0;
+                const fade = setInterval(() => {
+                    opacity += 0.1;
+                    bannerImg.style.opacity = Math.min(opacity, 1);
+                    if (opacity >= 1) clearInterval(fade);
+                }, 40);
+            };
+            preload.onerror = function() {
+                bannerImg.style.display = 'block';
+                bannerImg.style.minHeight = '200px';
+                bannerImg.style.background = '#eef2f7';
+                bannerImg.style.borderRadius = '20px';
+                bannerImg.style.display = 'flex';
+                bannerImg.style.alignItems = 'center';
+                bannerImg.style.justifyContent = 'center';
+                bannerImg.style.color = '#999';
+                bannerImg.textContent = '🌊 Banner image could not be loaded';
+            };
+            preload.src = imgUrl;
+        })();
+
+        // ---- Local image error handler ----
+        function handleImageError() {
+            const img = document.getElementById('local-img');
+            const fallback = document.getElementById('fallback');
+            if (img) img.style.display = 'none';
+            if (fallback) fallback.style.display = 'flex';
+            console.error('Local image (image1.png) not found. Please place it in the same folder as index.html');
+        }
+
+        console.log('🚀 SimpleSite ready.');
+    </script>
+
+</body>
+</html>
