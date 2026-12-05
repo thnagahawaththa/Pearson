@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nebula Timetable</title>
 <style>
 :root{--bg:#f6f7f5;--fg:#1d2a33;--mut:#5d6b75;--line:#d5dad7;--card:#fff;--acc:#0f6b6b;--wk:#e6edf3;--hol:#fbdcd8;--holfg:#8a1f17;--warn:#fff1c7;--bad:#b3261e}
@@ -48,7 +48,8 @@ tr.wk td{background:var(--wk)}tr.hol td{background:var(--hol);color:var(--holfg)
 </main>
 <script>
 const $=id=>document.getElementById(id),DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const api=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no(e)) [fn](...a));
+const API_URL='https://script.google.com/macros/s/AKfycbxVr45TK6nPF_jkcdOrA0Q3ZYO78bgZRk-QAg05FhNIa_nONONBQ8CUQjUa3NsNeoMV/exec';
+const api=async(fn,...args)=>{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})});const j=await r.json();if(!j.ok)throw new Error(j.error);return j.data};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let M,sel=store.get('tt_sel')||{},tok=sessionStorage&&sessionStorage.getItem('tt_tok')||'',me=null,A=null,editId='';
